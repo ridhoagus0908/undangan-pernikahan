@@ -76,7 +76,38 @@ input[type=text],input[type=number],textarea{width:100%;background:var(--sf);bor
 .music.on{display:block}.music.play{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--gd);color:#14101c;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:500;z-index:200}
 footer{padding:50px 26px 20px;text-align:center;color:var(--mu);font-size:13px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+::selection{background:var(--gd);color:#14101c}
+h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.msgs{scrollbar-width:thin;scrollbar-color:var(--gd) transparent}
+.gold{background:linear-gradient(100deg,#b98a3e 0%,#f4dfa0 25%,#b98a3e 50%,#f4dfa0 75%,#b98a3e 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.hero{position:relative}.hero>*{position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:38%;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:radial-gradient(circle,rgba(214,179,106,.2),transparent 65%);animation:breathe 7s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.6}}
+.hero p:last-child{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px);opacity:.6}}
+.mono{animation:float 5s ease-in-out infinite,ring 3s ease-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(214,179,106,.45)}100%{box-shadow:0 0 0 28px rgba(214,179,106,0)}}
+.btn{position:relative;overflow:hidden}
+.btn.fill::after{content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{60%,100%{left:170%}}
+#open{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 22px rgba(214,179,106,.55)}}
+.rv{transition:opacity .9s,transform .9s,border-color .3s,box-shadow .3s}
+.card:hover{border-color:var(--gd);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.cd div:last-child{animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{border-color:var(--gd);box-shadow:0 0 16px rgba(214,179,106,.35)}}
+.rv.rl{transform:translateX(-44px)}.rv.rr{transform:translateX(44px)}.rv.rz{transform:scale(.92)}
+.rv.rl.in,.rv.rr.in,.rv.rz.in{transform:none}
+.tl div:nth-child(2),.card.rv:nth-of-type(2){transition-delay:.18s}.tl div:nth-child(3),.card.rv:nth-of-type(3){transition-delay:.3s}
+.msg{animation:slidein .5s both}@keyframes slidein{from{opacity:0;transform:translateY(10px)}}
+#fx{position:fixed;top:0;bottom:0;left:50%;width:min(480px,100%);transform:translateX(-50%);pointer-events:none;z-index:5;overflow:hidden}
+#fx span{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#f4dfa0,rgba(214,179,106,0) 70%);animation:rise linear infinite;opacity:0}
+@keyframes rise{12%{opacity:.8}to{transform:translateY(-110vh) translateX(26px);opacity:0}}
+.autos{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:70;width:42px;height:42px;border-radius:50%;border:1px solid var(--gd);background:rgba(11,10,16,.8);color:var(--gd);font-size:18px;display:none;place-items:center}
+body:not(.lock) .autos{display:grid}.autos.on{background:var(--gd);color:#14101c}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.rv.rl,.rv.rr,.rv.rz{opacity:1;transform:none}html{scroll-behavior:auto}#fx,.autos{display:none!important}}
 </style>
 </head>
 <body class="lock">
@@ -105,7 +136,7 @@ const CFG={
   lokasi:"Grand Mutiara Ballroom",kota:"Jakarta",
   maps:"https://maps.google.com/?q=Grand+Mutiara+Ballroom+Jakarta",
   musik:"musik.mp3",              /* taruh file musik di folder yang sama */
-  api:"https://script.google.com/macros/s/AKfycbw86LzM2vrA3_vOt_o2ZbzSwkXaXDzGOCoQjAv9YQVbnGcWr9wW1BxJYC_bdWSFmoxPWw/exec",                          /* isi URL Google Apps Script agar RSVP & ucapan tersimpan */
+  api:"",                          /* isi URL Google Apps Script agar RSVP & ucapan tersimpan */
   ayat:"“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram.”",
   ayatSumber:"QS. Ar-Rum: 21",
   kisah:[["2020","Sebuah pertemuan sederhana di kampus mempertemukan dua hati."],["2023","Kami mengikat niat bersama kedua keluarga."],["2027","Menuju hari bahagia kami."]],
@@ -128,13 +159,13 @@ $("#app").innerHTML=`
 <div class="mq"><span>${mq}</span></div>
 <section id="mempelai"><p class="ayat rv">${esc(CFG.ayat)}</p><p class="eyebrow rv" style="margin-top:14px">${esc(CFG.ayatSumber)}</p><div class="orn"></div>
  <p class="rv" style="margin-bottom:34px">Assalamu’alaikum Wr. Wb.<br>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan:</p>
- <div class="who rv"><div class="ph"><div>${ini(P)}${img(CFG.foto.pria)}</div></div><p class="eyebrow">The Groom</p><h3 class="gold">${esc(CFG.pria.nama)}</h3><p>${esc(CFG.pria.ortu)}</p></div>
+ <div class="who rv rl"><div class="ph"><div>${ini(P)}${img(CFG.foto.pria)}</div></div><p class="eyebrow">The Groom</p><h3 class="gold">${esc(CFG.pria.nama)}</h3><p>${esc(CFG.pria.ortu)}</p></div>
  <p class="ser gold" style="font-size:44px;margin:22px 0">&amp;</p>
- <div class="who rv"><div class="ph"><div>${ini(W)}${img(CFG.foto.wanita)}</div></div><p class="eyebrow">The Bride</p><h3 class="gold">${esc(CFG.wanita.nama)}</h3><p>${esc(CFG.wanita.ortu)}</p></div></section>
+ <div class="who rv rr"><div class="ph"><div>${ini(W)}${img(CFG.foto.wanita)}</div></div><p class="eyebrow">The Bride</p><h3 class="gold">${esc(CFG.wanita.nama)}</h3><p>${esc(CFG.wanita.ortu)}</p></div></section>
 <section><p class="eyebrow">Menuju Hari Bahagia</p><h2 class="gold">Hitung Mundur</h2>
  <div class="cd rv" id="cd"><div><b>00</b><small>Hari</small></div><div><b>00</b><small>Jam</small></div><div><b>00</b><small>Menit</small></div><div><b>00</b><small>Detik</small></div></div></section>
 <section id="acara"><p class="eyebrow">Waktu & Tempat</p><h2 class="gold">Rangkaian Acara</h2>
- ${CFG.acara.map(a=>`<div class="card rv"><h3>${esc(a.n)}</h3><p>${esc(a.j)}</p><p style="color:var(--mu)">${esc(CFG.tglText)}</p></div>`).join("")}
+ ${CFG.acara.map(a=>`<div class="card rv rz"><h3>${esc(a.n)}</h3><p>${esc(a.j)}</p><p style="color:var(--mu)">${esc(CFG.tglText)}</p></div>`).join("")}
  <div class="card rv"><p class="eyebrow">Lokasi</p><h3>${esc(CFG.lokasi)}</h3><p style="color:var(--mu);margin-bottom:16px">${esc(CFG.kota)}</p><a class="btn" href="${esc(CFG.maps)}" target="_blank" rel="noopener">Buka Google Maps</a></div></section>
 <section id="kisah"><p class="eyebrow">Perjalanan Kami</p><h2 class="gold">Love Story</h2>
  <div class="tl">${CFG.kisah.map(k=>`<div class="rv"><b>${esc(k[0])}</b><p style="color:var(--mu)">${esc(k[1])}</p></div>`).join("")}</div></section>
@@ -201,6 +232,24 @@ load();
 /* salin */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const v=b.dataset.copy;
   (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast("Nomor tersalin")).catch(()=>{const t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Nomor tersalin")}catch(x){toast("Salin manual: "+v)}t.remove()})});
+/* partikel emas */
+const fx=document.createElement("div");fx.id="fx";fx.setAttribute("aria-hidden","true");
+for(let i=0;i<18;i++){const s=document.createElement("span"),z=3+Math.random()*6;s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*18}s`;fx.appendChild(s)}
+document.body.appendChild(fx);
+/* galeri jalan sendiri */
+let gpause=false,gvis=false;
+function gnext(){if(gpause||!gvis)return;const w=gal.firstElementChild.offsetWidth+12;gal.scrollTo({left:gi()>=N-1?0:gal.scrollLeft+w,behavior:"smooth"})}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(gnext,3600);
+["pointerdown","touchstart","mouseenter"].forEach(ev=>gal.addEventListener(ev,()=>{gpause=true},{passive:true}));
+["pointerup","touchend","mouseleave"].forEach(ev=>gal.addEventListener(ev,()=>{setTimeout(()=>{gpause=false},4000)},{passive:true}));
+new IntersectionObserver(e=>{gvis=e[0].isIntersecting},{threshold:.4}).observe(gal);
+/* gulir otomatis */
+const as=document.createElement("button");as.className="autos";as.setAttribute("aria-pressed","false");as.setAttribute("aria-label","Gulir otomatis");as.textContent="⇣";document.body.appendChild(as);
+let aon=false,araf=0,ay=0;
+function astop(){aon=false;as.setAttribute("aria-pressed","false");as.classList.remove("on");document.documentElement.style.scrollBehavior="";cancelAnimationFrame(araf)}
+function astep(){if(!aon)return;if(document.body.classList.contains("lock")||innerHeight+ay>=document.documentElement.scrollHeight-2){astop();return}ay+=.85;scrollTo(0,ay);araf=requestAnimationFrame(astep)}
+as.onclick=()=>{if(aon){astop();return}aon=true;ay=scrollY;as.setAttribute("aria-pressed","true");as.classList.add("on");document.documentElement.style.scrollBehavior="auto";astep()};
+["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,()=>{if(aon)astop()},{passive:true}));
 </script>
 </body>
 </html>
