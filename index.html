@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Bulan & Ridho – Undangan Pernikahan</title>
+<title>Rania & Dimas – Undangan Pernikahan</title>
 <meta name="claude:search" content="Template undangan pernikahan digital bertema gelap mewah berwarna hitam dan emas. Ada layar pembuka, hitung mundur, rangkaian acara, kisah cinta, galeri geser, RSVP, ucapan dan doa, serta amplop digital. Data contoh bisa diganti.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,19 +97,19 @@ footer{padding:50px 26px 20px;text-align:center;color:var(--mu);font-size:13px}
 <script>
 /* ===== UBAH DATA DI SINI ===== */
 const CFG={
-  pria:{nama:"Ridho Agustiawan",panggil:"Ridho",ortu:"Putra dari Bapak Laki-Laki & Ibu Perempuan"},
-  wanita:{nama:"Bulan Sutena",panggil:"Bulbul",ortu:"Putri dari Bapak Mahendra Wijaya & Ibu Ratna Maharani"},
+  pria:{nama:"Dimas Aditya Pratama",panggil:"Dimas",ortu:"Putra dari Bapak Aditya Pratama & Ibu Sekar Wulandari"},
+  wanita:{nama:"Rania Putri Maharani",panggil:"Rania",ortu:"Putri dari Bapak Mahendra Wijaya & Ibu Ratna Maharani"},
   tanggal:"2027-06-20T08:00:00+07:00",
   tglText:"Minggu, 20 Juni 2027",
   acara:[{n:"Akad Nikah",j:"08:00 WIB"},{n:"Resepsi",j:"11:00 WIB – selesai"}],
-  lokasi:"Gedung Pusat Nexus",kota:"Filipina",
+  lokasi:"Grand Mutiara Ballroom",kota:"Jakarta",
   maps:"https://maps.google.com/?q=Grand+Mutiara+Ballroom+Jakarta",
   musik:"musik.mp3",              /* taruh file musik di folder yang sama */
-  api:"https://script.google.com/macros/s/AKfycbw86LzM2vrA3_vOt_o2ZbzSwkXaXDzGOCoQjAv9YQVbnGcWr9wW1BxJYC_bdWSFmoxPWw/exec",                          /* isi URL Google Apps Script agar RSVP & ucapan tersimpan */
+  api:"",                          /* isi URL Google Apps Script agar RSVP & ucapan tersimpan */
   ayat:"“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram.”",
   ayatSumber:"QS. Ar-Rum: 21",
   kisah:[["2020","Sebuah pertemuan sederhana di kampus mempertemukan dua hati."],["2023","Kami mengikat niat bersama kedua keluarga."],["2027","Menuju hari bahagia kami."]],
-  rek:[{l:"Transfer BCA",no:"1234567890",an:"a.n Bulbul S."},{l:"E-Wallet · DANA / GoPay",no:"081234567890",an:"a.n Ridho A."}],
+  rek:[{l:"Transfer BCA",no:"1234567890",an:"a.n Rania P."},{l:"E-Wallet · DANA / GoPay",no:"081234567890",an:"a.n Dimas A."}],
   foto:{pria:"foto/pria.jpg",wanita:"foto/wanita.jpg",galeri:["foto/1.jpg","foto/2.jpg","foto/3.jpg","foto/4.jpg","foto/5.jpg"]}
 };
 /* ===== KODE ===== */
@@ -188,12 +188,16 @@ function draw(){const l=msgs.filter(m=>flt==="all"||m.s===flt);
 draw();
 $("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;flt=b.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));draw()};
 function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
-function kirim(data){if(!CFG.api)return;try{fetch(CFG.api,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)}).catch(()=>{})}catch(e){}}
+function kirim(data){if(!CFG.api)return;try{fetch(CFG.api,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)}).then(()=>setTimeout(load,1800)).catch(()=>{})}catch(e){}}
 $("#f1").onsubmit=e=>{e.preventDefault();const n=$("#n1").value.trim(),h=e.target.h.value,j=$("#j1").value;
   kirim({tipe:"rsvp",nama:n,hadir:h,jumlah:j});
   msgs.unshift({n,t:h==="Hadir"?`Akan hadir (${j} orang)`:"Mohon maaf, berhalangan hadir",s:"Hadir"});draw();e.target.reset();toast("Terima kasih, konfirmasi terkirim")};
 $("#f2").onsubmit=e=>{e.preventDefault();const n=$("#n2").value.trim(),t=$("#u2").value.trim();
   kirim({tipe:"ucapan",nama:n,ucapan:t});msgs.unshift({n,t,s:"Doa"});draw();e.target.reset();toast("Ucapan terkirim, terima kasih")};
+/* muat ucapan & RSVP dari Google Sheets */
+window.__ld=function(d){if(d&&Array.isArray(d.msgs)&&d.msgs.length){msgs=d.msgs.map(m=>({n:String(m.n||""),t:String(m.t||""),s:m.s==="Hadir"?"Hadir":"Doa"}));draw()}};
+function load(){if(!CFG.api)return;const s=document.createElement("script");s.src=CFG.api+(CFG.api.indexOf("?")>-1?"&":"?")+"callback=__ld&_="+Date.now();s.onload=()=>s.remove();s.onerror=()=>s.remove();document.head.appendChild(s)}
+load();
 /* salin */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const v=b.dataset.copy;
   (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast("Nomor tersalin")).catch(()=>{const t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Nomor tersalin")}catch(x){toast("Salin manual: "+v)}t.remove()})});
